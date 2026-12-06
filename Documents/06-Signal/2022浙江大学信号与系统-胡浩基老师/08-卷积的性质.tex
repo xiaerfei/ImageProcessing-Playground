@@ -412,6 +412,14 @@ x(t)\ast u(t)=\int_{-\infty}^{t}x(\tau)\,\mathrm{d}\tau .
 \]
 \end{remember}
 
+\point{教材为什么要「特殊指明」。}从字面看，$\delta'(t)=\frac{\mathrm{d}\,\delta(t)}{\mathrm{d}t}$ 只是一句符号说明：撇号就是求导。教材偏偏给它单独起名「冲激偶(unit doublet)」并在图 1-29 里画出来，要提醒的不是符号，而是\textbf{它的运算规则跟普通函数完全不同}：
+\begin{itemize}[nosep]
+\item \textbf{它是广义函数。}经典意义下 $\delta(t)$ 在 $t=0$ 处并不可导；$\delta'(t)$ 只能按第 06 篇的办法，用「与任意 $x(t)$ 相乘再积分的结果」来定义（见下文的证明）。
+\item \textbf{它的长相是一对。}一正一负紧挨在原点两侧，像间距趋于零的一对异号电荷（偶极子，doublet），所以叫「冲激偶」；总「面积」为零，$\int_{-\infty}^{+\infty}\delta'(t)\,\mathrm{d}t=0$。
+\item \textbf{抽样会多出一个负号。}普通函数乘 $\delta(t)$ 积分抽出 $x(0)$；乘 $\delta'(t)$ 积分抽出的是 $-x'(0)$（教材式 (1-48)，负号来自分部积分）。相乘本身也多一项：$x(t)\,\delta'(t)=x(0)\,\delta'(t)-x'(0)\,\delta(t)$。凭普通求导的直觉做这类题一定踩坑。
+\item \textbf{它常常不是刻意求出来的。}对含跳变的信号反复求导就会冒出来：三角脉冲求两次导得到一正一负两个冲激，再求导一次就出现冲激偶；电路里电流是冲激时，电感电压 $v_L=L\frac{\mathrm{d}i}{\mathrm{d}t}$ 就是冲激偶。后面做傅里叶变换、解含冲激偶的微分方程时都要按这套规则处理。
+\end{itemize}
+
 \point{形状。}$\delta(t)$ 是宽 $\Delta$、高 $\frac1\Delta$ 的方波 $\delta_\Delta(t)$ 在 $\Delta\to0$ 时的极限。$\delta_\Delta(t)$ 在 $t=0$ 处向上跳 $\frac1\Delta$，求导得强度为 $\frac1\Delta$ 的正冲激；在 $t=\Delta$ 处向下跳 $\frac1\Delta$，求导得强度为 $\frac1\Delta$ 的负冲激。$\Delta\to0$ 时，两者合到原点：左侧（左极限处）向上无限大，右侧（右极限处）向下无限大。
 
 \begin{figure}[H]
@@ -446,6 +454,16 @@ x(t)\ast u(t)=\int_{-\infty}^{t}x(\tau)\,\mathrm{d}\tau .
 \caption{方波 $\delta_\Delta(t)$ 求导得到一正一负两个冲激；$\Delta\to0$ 时它们合到原点，就是冲激偶 $\delta'(t)$：左侧向上、右侧向下。}
 \end{figure}
 
+\point{「一正一负」就是奇函数。}$\delta(t)$ 是偶函数，$\delta(-t)=\delta(t)$；两边对 $t$ 求导，用链式法则得
+\[
+-\delta'(-t)=\delta'(t),\qquad\text{即}\qquad \delta'(-t)=-\delta'(t),
+\]
+所以 $\delta'(t)$ 是奇函数（偶函数的导数是奇函数）。这与上面按方波极限画出的图一致：左侧向上、右侧向下，关于原点中心对称；若把正负整体画反，得到的是 $-\delta'(t)$，仍是奇函数。由奇性立刻有 $\int_{-a}^{+a}\delta'(t)\,\mathrm{d}t=0$，与 $\int_{-\infty}^{+\infty}\delta'(t)\,\mathrm{d}t=0$ 相符。
+
+\begin{note}
+注意：抽样公式 $\int_{-\infty}^{+\infty}x(t)\delta'(t)\,\mathrm{d}t=-x'(0)$ 里的负号\textbf{不是}由奇函数性质推出来的，而是分部积分 $\int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u$ 产生的。奇性只说明对称区间的积分为零；抽的是导数、且带负号这件事，必须靠下面的分部积分证明。
+\end{note}
+
 \point{性质的证明。}用分部积分(integration by parts)：
 \begin{align*}
 \int_{-\infty}^{+\infty}x(t)\,\delta'(t)\,\mathrm{d}t
@@ -456,14 +474,85 @@ x(t)\ast u(t)=\int_{-\infty}^{t}x(\tau)\,\mathrm{d}\tau .
 \end{align*}
 第三行用到 $\delta(\pm\infty)=0$，最后一行用到 $\int_{-\infty}^{+\infty}x(t)\delta(t)\,\mathrm{d}t=x(0)$。
 
+\point{相乘公式。}由上式还能推出冲激偶与普通函数相乘的规则：
+\[
+x(t)\,\delta'(t)=x(0)\,\delta'(t)-x'(0)\,\delta(t).
+\]
+验证：任取试验函数 $\varphi(t)$，左边与它相乘后积分为
+\[
+\int_{-\infty}^{+\infty}\varphi(t)x(t)\,\delta'(t)\,\mathrm{d}t
+=-\big[\varphi(t)x(t)\big]'\Big|_{t=0}
+=-\varphi'(0)x(0)-\varphi(0)x'(0),
+\]
+右边为 $x(0)\big[-\varphi'(0)\big]-x'(0)\varphi(0)$，两者相同。按第 06 篇的定义，两边是同一个广义函数。
+
 \point{这也是 $\delta'(t)$ 的定义。}按第 06 篇勒贝格的函数相等定义，$\delta'(t)$ 由「与任何 $x(t)$ 相乘再积分得 $-x'(0)$」唯一确定。取 $x(t)=1$，$x'(0)=0$，得
 \[
 \int_{-\infty}^{+\infty}\delta'(t)\,\mathrm{d}t=0 .
 \]
-\point{推广（作业）。}求 $\dfrac{\mathrm{d}^n\delta(t)}{\mathrm{d}t^n}$ 满足的关系式：把上面的分部积分重复 $n$ 次，每次多一个负号、$x$ 多求一次导，得
+\point{推广（作业）：求 $\dfrac{\mathrm{d}^n\delta(t)}{\mathrm{d}t^n}$ 满足的关系式。}作业要找的是「$\delta^{(n)}(t)$ 与任意 $x(t)$ 相遇时怎么算」。答案有两条，一条管积分，一条管相乘：
+\begin{remember}
+\begin{align}
+\int_{-\infty}^{+\infty}x(t)\,\delta^{(n)}(t)\,\mathrm{d}t&=(-1)^n\,x^{(n)}(0),\label{eq:delta-n-int}\\
+x(t)\,\delta^{(n)}(t)&=\sum_{k=0}^{n}(-1)^k\binom{n}{k}x^{(k)}(0)\,\delta^{(n-k)}(t).\label{eq:delta-n-prod}
+\end{align}
+\end{remember}
+下面按「先分部积分、再手算小阶数、最后归纳」的顺序，把课本跳过的解题过程补全。
+
+\point{第一步：分部积分在这个场景下会变成什么。}一般公式是 $\int u\,\mathrm{d}v=uv-\int v\,\mathrm{d}u$。取 $u=x(t)$、$\mathrm{d}v=\delta^{(r+1)}(t)\,\mathrm{d}t$，则 $v=\delta^{(r)}(t)$（积分一次，导数少一阶）。边界项 $x(t)\delta^{(r)}(t)\big|_{-\infty}^{+\infty}=0$，因为冲激及其各阶导数在 $\pm\infty$ 处都是 $0$。于是每做一次分部积分就得到
 \[
-\int_{-\infty}^{+\infty}x(t)\,\delta^{(n)}(t)\,\mathrm{d}t=(-1)^n\,x^{(n)}(0).
+\int_{-\infty}^{+\infty}x(t)\,\delta^{(r+1)}(t)\,\mathrm{d}t
+=-\int_{-\infty}^{+\infty}x'(t)\,\delta^{(r)}(t)\,\mathrm{d}t .
 \]
+口诀：\textbf{从 $\delta$ 上挪一阶导数到 $x$ 上，多一个负号；$\delta$ 降一阶，$x$ 升一阶。}
+
+\point{第二步：先手算 $n=1,2,3$，看清负号怎么累积。}
+\begin{align*}
+n=1:\quad \int x\,\delta'\,\mathrm{d}t
+&=-\int x'\,\delta\,\mathrm{d}t=-x'(0),\\[0.4ex]
+n=2:\quad \int x\,\delta''\,\mathrm{d}t
+&=-\int x'\,\delta'\,\mathrm{d}t
+=-\Big[-\int x''\,\delta\,\mathrm{d}t\Big]
+=+\int x''\,\delta\,\mathrm{d}t=x''(0),\\[0.4ex]
+n=3:\quad \int x\,\delta'''\,\mathrm{d}t
+&=-\int x'\,\delta''\,\mathrm{d}t
+=-\Big[-\int x''\,\delta'\,\mathrm{d}t\Big]
+=+\int x''\,\delta'\,\mathrm{d}t
+=-\int x'''\,\delta\,\mathrm{d}t=-x'''(0).
+\end{align*}
+以 $n=2$ 为例：第一次分部积分时 $\mathrm{d}v=\delta''\,\mathrm{d}t$，所以 $v=\delta'$；第二次对 $\int x'\delta'$ 再做一次，$\mathrm{d}v=\delta'\,\mathrm{d}t$，$v=\delta$。负号套负号，就是 $(-1)^2=+1$。三阶时同理，三个负号得 $(-1)^3=-1$。
+
+\point{第三步：归纳到一般的 $n$。}把第一步的规则连续用 $n$ 次：
+\[
+\int x\,\delta^{(n)}\,\mathrm{d}t
+=-\int x'\,\delta^{(n-1)}\,\mathrm{d}t
+=+\int x''\,\delta^{(n-2)}\,\mathrm{d}t
+=\cdots
+=(-1)^n\int x^{(n)}\,\delta\,\mathrm{d}t .
+\]
+最后一步只剩下零阶的 $\delta$，用抽样性质 $\int x^{(n)}(t)\delta(t)\,\mathrm{d}t=x^{(n)}(0)$，就得到 \eqref{eq:delta-n-int}。前提是 $x(t)$ 在 $t=0$ 处有 $n$ 阶导数；若积分区间不含 $0$，结果为 $0$。
+
+\point{第四步：相乘公式怎么从积分公式来。}按第 06 篇的定义，两个含冲激的信号相等，是指它们与任意试验函数 $\varphi(t)$ 相乘后积分相等。先算左边的积分，用 \eqref{eq:delta-n-int}（把 $x\varphi$ 看成一个整体）：
+\[
+\int \varphi(t)\,x(t)\,\delta^{(n)}(t)\,\mathrm{d}t
+=(-1)^n\big[\varphi(t)x(t)\big]^{(n)}\Big|_{t=0}
+=(-1)^n\sum_{k=0}^{n}\binom{n}{k}\varphi^{(k)}(0)x^{(n-k)}(0).
+\]
+再算 \eqref{eq:delta-n-prod} 右边的积分：第 $k$ 项含 $\delta^{(n-k)}$，用 \eqref{eq:delta-n-int} 抽 $\varphi$ 的 $n-k$ 阶导数，
+\begin{align*}
+&\int \varphi(t)\sum_{k=0}^{n}(-1)^k\binom{n}{k}x^{(k)}(0)\delta^{(n-k)}(t)\,\mathrm{d}t\\
+&=\sum_{k=0}^{n}(-1)^k\binom{n}{k}x^{(k)}(0)\,(-1)^{n-k}\varphi^{(n-k)}(0)\\
+&=(-1)^n\sum_{k=0}^{n}\binom{n}{k}x^{(k)}(0)\varphi^{(n-k)}(0).
+\end{align*}
+把左边求和的指标换成 $k\mapsto n-k$，并用 $\binom{n}{n-k}=\binom{n}{k}$，两边完全相同。所以 \eqref{eq:delta-n-prod} 成立。展开前几项看规律：
+\begin{align*}
+n=1:\quad x\,\delta'&=x(0)\delta'-x'(0)\delta,\\
+n=2:\quad x\,\delta''&=x(0)\delta''-2x'(0)\delta'+x''(0)\delta,\\
+n=3:\quad x\,\delta'''&=x(0)\delta'''-3x'(0)\delta''+3x''(0)\delta'-x'''(0)\delta.
+\end{align*}
+符号正负交替、系数是杨辉三角、$x$ 的导数阶数上升而 $\delta$ 的下降，三项加起来总是 $n$。
+
+\point{第五步：顺手核对奇偶性。}由 $\delta(-t)=\delta(t)$ 反复求导得 $\delta^{(n)}(-t)=(-1)^n\delta^{(n)}(t)$：$n$ 为偶数时是偶函数，$n$ 为奇数时是奇函数。取 $x(t)=1$，\eqref{eq:delta-n-int} 给出 $\int_{-\infty}^{+\infty}\delta^{(n)}(t)\,\mathrm{d}t=0$（所有 $n\ge1$，不只是奇数阶）。奇性只说明奇数阶在对称区间上为零，不要把这两件事混为一谈。
 
 \needspace{10\baselineskip}
 \subsection{卷积的微分}\label{sub:deriv}
