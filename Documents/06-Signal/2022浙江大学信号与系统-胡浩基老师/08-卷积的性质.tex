@@ -102,13 +102,17 @@ x(t)\ast h(t)=h(t)\ast x(t),\qquad x[n]\ast h[n]=h[n]\ast x[n].
 \begin{align*}
 x(t)\ast h(t)&=\int_{-\infty}^{+\infty}x(\tau)\,h(t-\tau)\,\mathrm{d}\tau .
 \end{align*}
-设 $\tau'=t-\tau$，则 $\tau=t-\tau'$，$\mathrm{d}\tau=-\mathrm{d}\tau'$；$\tau$ 从 $-\infty$ 到 $+\infty$ 时，$\tau'$ 从 $+\infty$ 到 $-\infty$。负号用来把上下限换回来：
+设 $\tau'=t-\tau$，则
+\[
+\tau=t-\tau',\qquad \mathrm{d}\tau=-\mathrm{d}\tau'.
+\]
+当 $\tau$ 从 $-\infty$ 到 $+\infty$ 时，$\tau'$ 从 $+\infty$ 到 $-\infty$。负号用来把上下限换回来：
 \begin{align*}
 x(t)\ast h(t)&=\int_{+\infty}^{-\infty}x(t-\tau')\,h(\tau')\,(-\mathrm{d}\tau')\\
 &=\int_{-\infty}^{+\infty}h(\tau')\,x(t-\tau')\,\mathrm{d}\tau'\\
 &=h(t)\ast x(t).
 \end{align*}
-离散的情况设 $k'=n-k$，推法相同。第 06 篇证明「勒贝格意义下相等的两个函数，与任何函数卷积的结果都相同」时已经用到了交换律。
+离散情况推导方法一样。第 06 篇证明「勒贝格意义下相等的两个函数，与任何函数卷积的结果都相同」时已经用到了交换律。
 
 \point{用系统来说。}$h(t)$ 是 LTI 系统的冲激响应(impulse response)，也叫系统函数。交换律说的是：输入信号和冲激响应的角色可以对调，输出不变。
 
@@ -127,37 +131,6 @@ x(t)\ast h(t)&=\int_{+\infty}^{-\infty}x(t-\tau')\,h(\tau')\,(-\mathrm{d}\tau')\
 \caption{上：$x(t)$ 输入冲激响应为 $h(t)$ 的系统。下：$h(t)$ 输入冲激响应为 $x(t)$ 的系统。两者输出相同。}
 \end{figure}
 
-\point{图解法的理解：镜子两边。}图解法算 $x\ast h$，是把 $h$ 翻转、平移，与不动的 $x$ 相乘再积分。设想 $x$、$h$ 画在一块透明的板上：从正面看是 $h$ 被翻转；绕到背面看，同一幅图变成 $x$ 被翻转、$h$ 没翻转。再者运动是相对的：$h$ 向右滑过 $x$，等价于 $h$ 不动、$x$ 向左滑过 $h$。两种看法下每一时刻重叠部分的面积都一样，所以交换律天然成立。这种理解不区分连续和离散。
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[x=1.15cm,y=1.3cm]
-  \begin{scope}
-    \fill[orange!25] (0.5,0) -- (1.5,1) -- (1.5,0) -- cycle;
-    \taxes[\tau]{-1}{3.2}{1.45}{-0.2}
-    \draw[sig] (-0.9,0) -- (0,0) -- (0,1) -- (2,1) -- (2,0) -- (3,0);
-    \draw[res] (0.5,0) -- (1.5,1) -- (1.5,0);
-    \xt{0.5}{0.5}\xt{1.5}{1.5}\xt{2}{2}\yt{1}{1}
-    \node[font=\footnotesize,blue!60!black,anchor=south] at (1.0,1.0) {$x(\tau)$};
-    \node[font=\footnotesize,red!70!black,anchor=west] at (2.0,0.55) {$h(1.5-\tau)$};
-    \node[font=\footnotesize,anchor=west] at (-1,1.75) {$x\ast h$：$h$ 翻转};
-  \end{scope}
-  \begin{scope}[shift={(6.0,0)}]
-    \fill[orange!25] (0,0) -- (0,1) -- (1,0) -- cycle;
-    \taxes[\tau]{-1}{3.2}{1.45}{-0.2}
-    \draw[res,dashed] (-0.9,0) -- (-0.5,0) -- (-0.5,1) -- (1.5,1) -- (1.5,0) -- (3,0);
-    \draw[sig] (0,0) -- (0,1) -- (1,0);
-    \xt{-0.5}{-0.5}\xt{1}{1}\xt{1.5}{1.5}\yt{1}{1}
-    \node[font=\footnotesize,blue!60!black,anchor=west] at (0.55,0.55) {$h(\tau)$};
-    \node[font=\footnotesize,red!70!black,anchor=south] at (1.5,1.0) {$x(1.5-\tau)$};
-    \node[font=\footnotesize,anchor=west] at (-1,1.75) {$h\ast x$：$x$ 翻转};
-  \end{scope}
-\end{tikzpicture}
-\caption{取 $x(t)$ 为 $[0,2]$ 上高 $1$ 的方波，$h(t)=1-t\ (0\le t\le1)$，看 $t=1.5$ 时刻。左：翻转 $h$，重叠面积为 $\frac12$；右：翻转 $x$，重叠面积也是 $\frac12$。}
-\end{figure}
-
-\point{取值范围也一致。}$y(t)$ 的最左端 $=$ $x$ 的最左端 $+$ $h$ 的最左端 $=$ $h$ 的最左端 $+$ $x$ 的最左端，最右端同理。交换以后 $y(t)$ 的取值范围不变。
-
 %==================================================================
 \section{结合律}\label{sec:assoc}
 \begin{remember}
@@ -174,16 +147,28 @@ x_1(t)\ast x_2(t)\ast x_3(t)\ast x_4(t)=x_2(t)\ast x_3(t)\ast x_1(t)\ast x_4(t).
 \subsection{证法一：二重积分换元}
 \point{写出左边。}先算里层，记
 \[
-z(t)=x(t)\ast h_1(t)=\int_{-\infty}^{+\infty}x(\tau_1)\,h_1(t-\tau_1)\,\mathrm{d}\tau_1 .
+z(t)=x(t)\ast h_1(t)
+=\int_{-\infty}^{+\infty}x(\tau_1)\,h_1(t-\tau_1)\,\mathrm{d}\tau_1 .
 \]
-外层积分变量已经叫 $\tau$，里层不能再叫 $\tau$，否则代入后两个 $\tau$ 混在一起，所以引入新的积分变量 $\tau_1$。于是
+外层积分变量已经叫 $\tau$，里层不能再叫 $\tau$，否则代入后两个 $\tau$ 混在一起，
+所以引入新的积分变量 $\tau_1$。于是
 \begin{align*}
-\big[x(t)\ast h_1(t)\big]\ast h_2(t)&=z(t)\ast h_2(t)=\int_{-\infty}^{+\infty}z(\tau)\,h_2(t-\tau)\,\mathrm{d}\tau\\
-&=\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}x(\tau_1)\,h_1(\tau-\tau_1)\,\mathrm{d}\tau_1\right]h_2(t-\tau)\,\mathrm{d}\tau .
+\big[x(t)\ast h_1(t)\big]\ast h_2(t)
+&=z(t)\ast h_2(t)\\
+&=\int_{-\infty}^{+\infty}z(\tau)\,h_2(t-\tau)\,\mathrm{d}\tau\\
+&=\int_{-\infty}^{+\infty}
+  \left[\int_{-\infty}^{+\infty}
+    x(\tau_1)\,h_1(\tau-\tau_1)\,\mathrm{d}\tau_1
+  \right]
+  h_2(t-\tau)\,\mathrm{d}\tau .
 \end{align*}
 \point{右边。}把 $h_1$、$h_2$ 对调即可，要证明左边等于
 \[
-\int_{-\infty}^{+\infty}\left[\int_{-\infty}^{+\infty}x(\tau_1)\,h_2(\tau-\tau_1)\,\mathrm{d}\tau_1\right]h_1(t-\tau)\,\mathrm{d}\tau .
+\int_{-\infty}^{+\infty}
+\left[\int_{-\infty}^{+\infty}
+  x(\tau_1)\,h_2(\tau-\tau_1)\,\mathrm{d}\tau_1
+\right]
+h_1(t-\tau)\,\mathrm{d}\tau .
 \]
 \point{同时换两个元。}左边是对 $\tau_1$、$\tau$ 的二重积分，设
 \[
@@ -191,21 +176,97 @@ z(t)=x(t)\ast h_1(t)=\int_{-\infty}^{+\infty}x(\tau_1)\,h_1(t-\tau_1)\,\mathrm{d
 \]
 雅可比行列式(Jacobian determinant)为
 \[
-\frac{\partial(\tau',\tau_1')}{\partial(\tau,\tau_1)}=
-\begin{vmatrix}\dfrac{\partial\tau'}{\partial\tau}&\dfrac{\partial\tau'}{\partial\tau_1}\\[2ex]\dfrac{\partial\tau_1'}{\partial\tau}&\dfrac{\partial\tau_1'}{\partial\tau_1}\end{vmatrix}
-=\begin{vmatrix}-1&1\\0&1\end{vmatrix}=-1,
+\frac{\partial(\tau',\tau_1')}{\partial(\tau,\tau_1)}
+=
+\begin{vmatrix}
+\dfrac{\partial\tau'}{\partial\tau} & \dfrac{\partial\tau'}{\partial\tau_1}\\[1.2ex]
+\dfrac{\partial\tau_1'}{\partial\tau} & \dfrac{\partial\tau_1'}{\partial\tau_1}
+\end{vmatrix}
+=
+\begin{vmatrix}
+-1 & 1\\
+0 & 1
+\end{vmatrix}
+=-1 .
 \]
-绝对值为 $1$，所以 $\mathrm{d}\tau_1\,\mathrm{d}\tau=\mathrm{d}\tau_1'\,\mathrm{d}\tau'$，积分区域仍是整个平面。代入
+绝对值为 $1$，所以
 \[
-\tau-\tau_1=t-\tau',\qquad t-\tau=\tau'-\tau_1',
+\mathrm{d}\tau_1\,\mathrm{d}\tau=\mathrm{d}\tau_1'\,\mathrm{d}\tau' .
+\]
+积分区域仍是整个平面。代入
+\[
+\tau-\tau_1=t-\tau',\qquad t-\tau=\tau'-\tau_1' .
 \]
 左边变成
 \[
-\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty}x(\tau_1')\,h_1(t-\tau')\,h_2(\tau'-\tau_1')\,\mathrm{d}\tau_1'\,\mathrm{d}\tau' .
+\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty}
+x(\tau_1')\,h_1(t-\tau')\,h_2(\tau'-\tau_1')
+\,\mathrm{d}\tau_1'\,\mathrm{d}\tau' .
 \]
-去掉所有的撇号，逐项对照：$x(\tau_1)$ 对 $x(\tau_1)$，$h_1(t-\tau)$ 对 $h_1(t-\tau)$，$h_2(\tau-\tau_1)$ 对 $h_2(\tau-\tau_1)$，正好是右边。证毕。
+去掉所有的撇号，得
+\[
+\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty}
+x(\tau_1)\,h_1(t-\tau)\,h_2(\tau-\tau_1)
+\,\mathrm{d}\tau_1\,\mathrm{d}\tau ,
+\]
+与右边逐项相同。证毕。
 
-\subsection{证法二：用系统来证}
+\subsection{证法二：交换积分次序}
+这一证法直接得到教材的写法
+\[
+\big[x(t)\ast h_1(t)\big]\ast h_2(t)=x(t)\ast\big[h_1(t)\ast h_2(t)\big].
+\]
+关键在于：里层卷积和外层卷积用不同的哑变量，交换积分次序后再凑出一次卷积。
+
+\point{展开外层。}记 $z(t)=x(t)\ast h_1(t)$，里层用 $\lambda$、外层用 $\tau$：
+\begin{align*}
+\big[x(t)\ast h_1(t)\big]\ast h_2(t)
+&=z(t)\ast h_2(t)\\
+&=\int_{-\infty}^{+\infty}z(\tau)\,h_2(t-\tau)\,\mathrm{d}\tau\\
+&=\int_{-\infty}^{+\infty}
+  \left[\int_{-\infty}^{+\infty}x(\lambda)\,h_1(\tau-\lambda)\,\mathrm{d}\lambda\right]
+  h_2(t-\tau)\,\mathrm{d}\tau\\
+&=\int_{-\infty}^{+\infty}\!\!\int_{-\infty}^{+\infty}
+  x(\lambda)\,h_1(\tau-\lambda)\,h_2(t-\tau)
+  \,\mathrm{d}\lambda\,\mathrm{d}\tau .
+\end{align*}
+
+\point{交换积分次序。}两个积分限都是 $(-\infty,+\infty)$，在绝对可积的条件下可以交换；$x(\lambda)$ 与 $\tau$ 无关，可以提到内层积分外面：
+\[
+\int_{-\infty}^{+\infty}x(\lambda)
+\left[\int_{-\infty}^{+\infty}
+  h_1(\tau-\lambda)\,h_2(t-\tau)\,\mathrm{d}\tau
+\right]\mathrm{d}\lambda .
+\]
+
+\point{内层换元。}令 $\sigma=\tau-\lambda$，则
+\[
+\tau=\sigma+\lambda,\qquad \mathrm{d}\tau=\mathrm{d}\sigma,
+\]
+积分限不变。于是中括号里的积分变成
+\[
+\int_{-\infty}^{+\infty}
+h_1(\sigma)\,h_2\big((t-\lambda)-\sigma\big)\,\mathrm{d}\sigma .
+\]
+
+\point{认出卷积。}记 $g(t)=h_1(t)\ast h_2(t)$，按卷积定义
+\[
+g(t-\lambda)=\int_{-\infty}^{+\infty}
+h_1(\sigma)\,h_2\big((t-\lambda)-\sigma\big)\,\mathrm{d}\sigma ,
+\]
+这正是上面中括号里的积分。
+
+这里 $g(t-\lambda)$ 也常写作 $[h_1(t)\ast h_2(t)]_{t-\lambda}$：先做卷积得到函数 $g$，
+再把自变量换成 $t-\lambda$。因此
+\begin{align*}
+\big[x(t)\ast h_1(t)\big]\ast h_2(t)
+&=\int_{-\infty}^{+\infty}x(\lambda)\,g(t-\lambda)\,\mathrm{d}\lambda\\
+&=x(t)\ast g(t)\\
+&=x(t)\ast\big[h_1(t)\ast h_2(t)\big].
+\end{align*}
+最后一步是直接套用卷积定义：把 $g(t)$ 当作第二个信号。
+
+\subsection{证法三：用系统来证}
 这个证法不区分连续和离散。把等式两边看成两个系统的输出：
 
 \begin{figure}[H]

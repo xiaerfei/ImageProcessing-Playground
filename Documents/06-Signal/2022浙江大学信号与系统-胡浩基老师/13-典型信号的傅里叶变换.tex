@@ -150,7 +150,24 @@ x(t)=\frac1{T_0}\sum_{k=-\infty}^{+\infty}X(jk\omega_0)\,e^{jk\omega_0t}
 \[
 x(t)=\frac1{2\pi}\int_{-\infty}^{+\infty}X(j\omega)\,e^{j\omega t}\,\dd\omega .
 \]
-这是黎曼积分(Riemann integral)定义的形式：把 $\omega$ 轴切成宽度为 $\omega_0$ 的小段，每一段取函数值 $X(jk\omega_0)e^{jk\omega_0t}$，乘以小段的宽度 $\omega_0$ 再相加；$\omega_0\to0$ 时，这个和就等于积分。
+\point{总结：$k$ 去哪了？}$k$ 没有凭空消失，而是和趋于 $0$ 的 $\omega_0$ 合成了连续频率变量
+\[
+\omega=k\omega_0 .
+\]
+$k$ 原来只是整数标号，用来指出「第 $k$ 条谱线」；$T_0\to+\infty$ 时 $\omega_0\to0$，谱线越来越密，$k\omega_0$ 可以取遍整个实轴。于是 $k$ 不再单独出现，频率改由连续的 $\omega$ 指定。
+
+\point{解释：离散谱线怎样连成连续频谱。}把求和式看成黎曼积分(Riemann integral)的定义：把 $\omega$ 轴切成宽度为 $\omega_0$ 的小段，第 $k$ 个分点是 $\omega_k=k\omega_0$，小段上取函数值 $X(j\omega_k)e^{j\omega_kt}$，乘以小段宽度 $\omega_0$ 再相加：
+\[
+\frac1{2\pi}\sum_{k=-\infty}^{+\infty}
+X(j\omega_k)\,e^{j\omega_kt}\,\omega_0 .
+\]
+令 $\omega=\omega_k$，对照各项：
+\begin{itemize}[nosep]
+\item 谱线位置 $k\omega_0=\omega_k\to\omega$；频谱值 $X(jk\omega_0)\to X(j\omega)$；
+\item 相位 $jk\omega_0t\to j\omega t$；
+\item 求和号 $\sum\limits_{k=-\infty}^{+\infty}\to\displaystyle\int_{-\infty}^{+\infty}$，末尾的间隔 $\omega_0\to\dd\omega$。
+\end{itemize}
+$\omega_0\to0$ 时，这个和就变成上面的积分。所以 $k$ 并没有「变成 $0$」，而是被连续变量 $\omega=k\omega_0$ 吸收了：离散时靠 $k$ 数第几条谱线，连续时靠实数 $\omega$ 指明频率；「离散谱线」由此变成「连续频谱密度」。
 
 同时，$T_0\to+\infty$ 时，$X(j\omega)$ 定义中\textbf{一个周期上的积分也变成了 $(-\infty,+\infty)$ 上的积分}。这样就得到傅里叶变换的一对公式（第 \ref{sec:def} 节）。
 
@@ -272,7 +289,22 @@ $j$ 与 $j$ 约掉，$2$ 拿出来与 $\frac1{2\pi}$ 约成 $\frac1\pi$：
 =\int_{-\infty}^{+\infty}x(u)\,\delta(t-u)\,\dd u
 =x(t).
 \]
-最后一步是 $\delta$ 的性质（与 $\delta$ 卷积等于自己）。所以这两个公式是相互成立的。\hfill$\square$
+\point{为什么最后一步等于 $x(t)$？}这里的积分变量是 $u$，$t$ 在这一步里只是常数。$\delta$ 是偶函数，$\delta(-u)=\delta(u)$，所以
+\[
+\delta(t-u)=\delta(u-t).
+\]
+于是要算的就是抽样性质：
+\[
+\int_{-\infty}^{+\infty}f(v)\,\delta(v-v_0)\,\dd v=f(v_0),
+\qquad f=x,\ v=u,\ v_0=t .
+\]
+因此
+\[
+\int_{-\infty}^{+\infty}x(u)\,\delta(t-u)\,\dd u
+=\int_{-\infty}^{+\infty}x(u)\,\delta(u-t)\,\dd u
+=x(t).
+\]
+直观上，$\delta(u-t)$ 只在 $u=t$ 这一点「有值」，对整个 $u$ 轴积分相当于拿放大镜只看 $u=t$ 处的 $x(u)$，抽出来的当然就是 $x(t)$。这与「任何函数与 $\delta$ 卷积等于自己」是同一件事。所以这两个公式是相互成立的。\hfill$\square$
 
 \example{反过来推}{由反变换推出正变换}{}
 若 $x(t)=\dfrac1{2\pi}\displaystyle\int_{-\infty}^{+\infty}X(j\omega)\,e^{j\omega t}\,\dd\omega$，求证 $X(j\omega)=\displaystyle\int_{-\infty}^{+\infty}x(t)\,e^{-j\omega t}\,\dd t$。
@@ -282,14 +314,17 @@ $j$ 与 $j$ 约掉，$2$ 拿出来与 $\frac1{2\pi}$ 约成 $\frac1\pi$：
 \int_{-\infty}^{+\infty}x(t)\,e^{-j\omega t}\,\dd t
 =\frac1{2\pi}\int_{-\infty}^{+\infty}X(jv)\,\dd v\int_{-\infty}^{+\infty}e^{j(v-\omega)t}\,\dd t .
 \]
-里面对 $t$ 的积分：
-\[
+里面对 $t$ 的积分，把上下限代入后先用欧拉公式化简：
+\begin{align*}
 \int_{-\infty}^{+\infty}e^{j(v-\omega)t}\,\dd t
-=\lim_{N\to+\infty}\Big[\frac{e^{j(v-\omega)t}}{j(v-\omega)}\Big]_{t=-N}^{N}
-=\lim_{N\to+\infty}\frac{2\sin[N(v-\omega)]}{v-\omega}
-=2\pi\,\delta(v-\omega),
-\]
-最后一步同样用 $\lim\limits_{N\to+\infty}\frac{\sin(Nx)}{\pi x}=\delta(x)$。于是
+&=\lim_{N\to+\infty}\Big[\frac{e^{j(v-\omega)t}}{j(v-\omega)}\Big]_{t=-N}^{N}\\
+&=\lim_{N\to+\infty}\frac{e^{j(v-\omega)N}-e^{-j(v-\omega)N}}{j(v-\omega)}\\
+&=\lim_{N\to+\infty}\frac{2j\sin[N(v-\omega)]}{j(v-\omega)}\\
+&=\lim_{N\to+\infty}\frac{2\sin[N(v-\omega)]}{v-\omega}\\
+&=2\pi\lim_{N\to+\infty}\frac{\sin[N(v-\omega)]}{\pi(v-\omega)}
+=2\pi\,\delta(v-\omega).
+\end{align*}
+第二步是代入 $t=N$ 与 $t=-N$；第三步用了 $e^{j\alpha}-e^{-j\alpha}=2j\sin\alpha$；最后一步把公式 $\lim\limits_{N\to+\infty}\frac{\sin(Nx)}{\pi x}=\delta(x)$ 里的 $x$ 换成 $v-\omega$。于是
 \[
 \int_{-\infty}^{+\infty}x(t)\,e^{-j\omega t}\,\dd t=\frac1{2\pi}\int_{-\infty}^{+\infty}X(jv)\cdot2\pi\,\delta(v-\omega)\,\dd v=X(j\omega).
 \]
